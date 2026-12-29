@@ -553,10 +553,8 @@ function viewOverview(M) {
   const head = `<div class="card">
     <div class="welcome">${ART_WELCOME}<div><h2>ภาพรวมการตอบแบบประเมิน</h2>
     <p class="muted small">ผลประเมินแสดงแยกรายวิชา แตะการ์ดวิชาเพื่อดูความถี่รายข้อและคำตอบรายคน</p></div></div>
-    <div class="kpis">
+    <div class="kpis" style="grid-template-columns:repeat(2,1fr)">
       <div class="kpi"><span class="ki">${icon("book")}</span><div class="k">จำนวนวิชา</div><div class="v">${M.subjects.length}</div></div>
-      <div class="kpi"><span class="ki">${icon("users")}</span><div class="k">ผู้ตอบ (ไม่ซ้ำคน)</div><div class="v">${M.people} <small>คน</small></div></div>
-      <div class="kpi"><span class="ki">${icon("chat")}</span><div class="k">แบบประเมินที่ได้รับ</div><div class="v">${M.total} <small>ฉบับ</small></div></div>
       <div class="kpi"><span class="ki">${icon("people")}</span><div class="k">ผู้ตอบมากสุดต่อวิชา</div><div class="v">${Math.max(...M.subjects.map(s => s.recs.length))} <small>คน</small></div></div>
     </div></div>`;
   const cards = M.subjects.map((s, si) => {
